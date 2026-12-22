@@ -50,9 +50,9 @@ def pagina(f,titulo,desc,cuerpo,clase='',extra=''):
 <link rel="icon" href="favicon.ico" sizes="32x32"><link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="manifest" href="site.webmanifest">
 <link rel="preload" href="fuentes/playfair-display.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fuentes/inter.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="css/sitio.css?v=5">
+<link rel="stylesheet" href="css/sitio.css?v=6">
 <script>document.documentElement.classList.add('js');try{{localStorage.getItem('jn-cookies')||document.documentElement.classList.add('pide')}}catch(e){{}}</script>
-<script src="js/sitio.js?v=3" defer></script>
+<script src="js/sitio.js?v=4" defer></script>
 <script type="speculationrules">{{"prefetch":[{{"where":{{"href_matches":"/*.html"}},"eagerness":"moderate"}}]}}</script>
 {ld}
 </head>
@@ -110,12 +110,26 @@ puertas=[('sobre-mi.html','retrato','Sobre mí','Quién soy y mi ficha profesion
 s_puertas=f'''<section class="sec claro"><div class="caja">{enc('Explora','Conoce mi trabajo')}<div class="tres puertas">{''.join(f'<a class="g" href="{h}">'+(foto(k) if k else '<img src="img/video-1.webp" width="720" height="1280" alt="Julivick en un video de Todo Hortalizas Barcelona" decoding="async" fetchpriority="low">')+f'<span class="g-t"><strong>{t}</strong><small>{d}</small></span></a>' for h,k,t,d in puertas)}</div></div></section>'''
 s_logos=f'''<section class="sec marino"><div class="caja cen">{enc('Marcas','Han confiado en mí')}<div class="logos">{''.join(f'<img class="l-{l}" src="img/marca-{l}.webp" alt="{n}" decoding="async" fetchpriority="low">' for m,_,z,_ in marcas if z for l,n in logos(z,m))}</div><p class="mas"><a class="enl" href="marcas.html">Ver todas las marcas</a></p></div></section>'''
 # ---------- páginas
+# ---------- inicio: más información y más movimiento, con datos reales
+ciudades=['Barcelona','Puerto La Cruz','Lechería']
+cifras=[(len(marcas),'marcas','con las que he trabajado'),(len(serv),'servicios','para tu marca'),(len(ciudades),'ciudades','en Anzoátegui, y viajo')]
+s_cifras=f"""<section class="cifras"><div class="caja"><ul>{''.join(f'<li class="ve"><b data-n="{n}">{n}</b><span><strong>{t}</strong> {d}</span></li>' for n,t,d in cifras)}</ul></div></section>"""
+s_hola=f"""<section class="sec claro"><div class="caja sobre"><div class="ve">{enc('Hola, soy Julivick','La cara amable de tu marca frente al cliente')}<div class="texto"><p>Tengo 26 años y vivo en Anzoátegui. Trabajo como modelo promotora, imagen de marca y creadora de contenido: me toca estar en el punto de venta, en la feria o en el concierto, hablando con la gente, ofreciendo el producto y cuidando que tu marca se vea y se sienta bien.</p><p>He representado a marcas de consumo masivo, automotrices, de alimentos y del área petrolera. Me adapto al uniforme, al guion y al ritmo de cada activación, y también grabo contenido para sus redes.</p><a class="enl" href="sobre-mi.html">Conóceme mejor</a></div></div><div class="marco ve"><div class="marco-f">{foto('retrato',True,'(max-width:700px) 60vw, 512px')}</div></div></div>
+<div class="caja"><dl class="datos datos-c ve"><div><dt>Edad</dt><dd>26 años</dd></div><div><dt>Estatura</dt><dd>1,62 m</dd></div><div><dt>Zonas</dt><dd>Barcelona · Puerto La Cruz · Lechería</dd></div><div><dt>Viajes</dt><dd>Disponible para viajar</dd></div></dl></div></section>"""
+hitos=[('Todo Hortalizas Barcelona','Imagen oficial y contenido para redes'),('Concierto de Camila · Lechería','Protocolo con Tu Entrada Web y FC Producciones'),('Petrofood · EVE 2026','Representación de la empresa en su stand'),('Salsas Don Pedro','Degustación e impulso de ventas en supermercados')]
+tira=gal+[('petrolero','Imagen de marca','Evento del área petrolera')]
+s_accion=f"""<section class="sec marino accion"><div class="caja accion-g"><div class="ve">{enc('En acción','Así se ve una activación conmigo','Clips y fotos reales de mi trabajo: sin estudio ni montajes, en el lugar donde tu marca se encuentra con la gente.')}<ul class="hitos">{''.join(f'<li><b>{m}</b><span>{r}</span></li>' for m,r in hitos)}</ul><div class="acc">{linea('Ver los videos','video.html')}{linea('Ver la galería','galeria.html')}</div></div>
+<div class="vid vid-auto ve"><video src="video/julivick-1.mp4" poster="img/video-1.webp" width="720" height="1280" muted loop playsinline preload="none" aria-label="Julivick presenta Todo Hortalizas Barcelona"></video><p class="vid-t">Todo Hortalizas Barcelona</p></div></div>
+<div class="tira" aria-label="Fotos de activaciones"><div class="tira-p">{''.join(f'<figure>{foto(k,tam="300px")}<figcaption><em>{et}</em>{tx}</figcaption></figure>' for k,et,tx in tira)}</div></div></section>"""
+s_servc=f"""<section class="sec claro"><div class="caja">{enc('Servicios','Lo que puedo hacer por tu marca')}<ol class="lista-s">{''.join(f'<li class="ve"><a href="servicios.html#s{i+1}"><b>0{i+1}</b><span><strong>{t}</strong><small>{d}</small></span><i aria-hidden="true">→</i></a></li>' for i,(t,d,k) in enumerate(serv))}</ol></div></section>"""
+logos_c=''.join(f'<img class="l-{l}" src="img/marca-{l}.webp" alt="{n}" decoding="async" fetchpriority="low">' for m,_,z,_ in marcas if z for l,n in logos(z,m))
+s_cinta=f"""<section class="sec marino cinta-s"><div class="caja cen">{enc('Marcas','Han confiado en mí')}</div><div class="cinta" role="region" aria-label="Logos de marcas"><div class="cinta-p">{logos_c}</div></div><div class="caja cen"><p class="mas"><a class="enl" href="marcas.html">Ver todas las marcas y mi rol en cada una</a></p></div></section>"""
 pagina('index.html','Julivick Narváez | Modelo promotora en Lechería y Barcelona','Modelo promotora, imagen de marca y creadora de contenido UGC en Barcelona, Puerto La Cruz y Lechería. Activaciones, ferias y eventos. Disponible para viajar.',f"""
 <section class="hero"><div class="hero-f">{foto('hero',False,'(max-width:700px) 60vw, 62vw')}</div><div class="caja"><p class="ceja">Portafolio</p><h1><span class="ln"><span>Julivick</span></span> <span class="ln"><span>Narváez</span></span></h1>
 <p class="oficio">Modelo promotora <i>|</i> Imagen de marca <i>|</i> Creadora de contenido</p>
 <p class="zona">Barcelona, Puerto La Cruz y Lechería — <b>Disponible para viajar</b></p>
 <div class="acc">{btn()}{linea('Ver portafolio','galeria.html')}</div></div><span class="baja" aria-hidden="true"></span></section>
-{s_puertas}{s_logos}{s_cont}""",'con-foto')
+{s_cifras}{s_hola}{s_accion}{s_servc}{s_cinta}{s_preg('h2',PREG[:3])}{s_cont}""",'con-foto inicio')
 pagina('sobre-mi.html','Sobre Julivick Narváez, modelo promotora','Quién es Julivick Narváez: 26 años, 1,62 m, modelo promotora y creadora de contenido en Barcelona, Puerto La Cruz y Lechería.',s_sobre().replace('sec claro','sec claro primera')+s_ficha+s_cont)
 pagina('servicios.html','Promotora, protocolo y contenido UGC | Julivick Narváez','Promotora en punto de venta, protocolo y animación de eventos, contenido UGC, impulso de ventas e inventario en Anzoátegui y toda Venezuela.',
  cab('Servicios','Cómo puedo colaborar con tu marca','Seis formas de trabajar juntos, desde el rostro de tu marca hasta el control de producto en el punto de venta.','donpedro')+
