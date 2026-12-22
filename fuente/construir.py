@@ -50,7 +50,7 @@ def pagina(f,titulo,desc,cuerpo,clase='',extra=''):
 <link rel="icon" href="favicon.ico" sizes="32x32"><link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="manifest" href="site.webmanifest">
 <link rel="preload" href="fuentes/playfair-display.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fuentes/inter.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="css/sitio.css?v=6">
+<link rel="stylesheet" href="css/sitio.css?v=7">
 <script>document.documentElement.classList.add('js');try{{localStorage.getItem('jn-cookies')||document.documentElement.classList.add('pide')}}catch(e){{}}</script>
 <script src="js/sitio.js?v=4" defer></script>
 <script type="speculationrules">{{"prefetch":[{{"where":{{"href_matches":"/*.html"}},"eagerness":"moderate"}}]}}</script>
@@ -76,7 +76,7 @@ def pagina(f,titulo,desc,cuerpo,clase='',extra=''):
 </body></html>
 """)
 # ---------- datos
-marcas=[('Todo Hortalizas Barcelona','Imagen oficial de marca, creación de contenido y representación','','TH'),('Mavesa','Promotora, animadora de eventos y creadora de contenido','mavesa',''),('Mitsuki','Promotora y activación de ventas','mitsuki',''),('Haojin','Promotora e impulso de ventas en activaciones','haojin',''),('Salsas Don Pedro','Promotora en punto de venta y supermercados, inventario e impulso de ventas','','DP'),('San Simón','Promotora y asesoría comercial','sansimon',''),('TVA','Promotora y presencia de marca','tva',''),('Helados Cali','Promotora y degustación','heladoscali',''),('La Dulcería Marie / Fracma','Asesora de ventas y atención al cliente','','LM'),('Petrofood','Representación de la empresa en el EVE 2026','','P'),('Topieca / Menorah Energy','Imagen de marca en el área petrolera: ingeniería, procura y construcción, y equipos para petróleo, gas y energía','','TM'),('Tu Entrada Web / FC Producciones','Protocolo en el concierto de Camila en Lechería','tuentradaweb+fcproducciones','')]
+marcas=[('Todo Hortalizas Barcelona','Imagen oficial de marca, creación de contenido y representación','','TH'),('Mavesa','Promotora, animadora de eventos y creadora de contenido','mavesa',''),('Mitsuki','Promotora y activación de ventas','mitsuki',''),('Haojin','Promotora e impulso de ventas en activaciones','haojin',''),('Salsas Don Pedro','Promotora en punto de venta y supermercados, inventario e impulso de ventas','','DP'),('San Simón','Promotora y asesoría comercial','sansimon',''),('TVA','Promotora y presencia de marca','tva',''),('Helados Cali','Promotora y degustación','heladoscali',''),('La Dulcería Marie / Fracma','Asesora de ventas y atención al cliente','','LM'),('Petrofood','Representación de la empresa en el EVE 2026','','P'),('Topieca / Menorah Energy','Imagen de marca en el área petrolera','topieca+menorah',''),('Tu Entrada Web / FC Producciones','Protocolo en el concierto de Camila en Lechería','tuentradaweb+fcproducciones','')]
 logos=lambda l,m:list(zip(l.split('+'),m.split(' / ') if '+' in l else [m]))
 serv=[('Imagen oficial de marca','Representación visual y presencial como rostro oficial de tu marca.','hero'),
 ('Promotora y activaciones en punto de venta','Presencia estratégica en PDV para conectar con el cliente final.','donpedro'),
