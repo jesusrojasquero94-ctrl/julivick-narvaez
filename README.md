@@ -1,12 +1,14 @@
 # Julivick Narváez · julivicknarvaez.qiuagency.com
 
-Portafolio de Julivick Narváez, modelo promotora y creadora de contenido. Sitio estático de seis páginas, sin dependencias en el navegador.
+Portafolio de Julivick Narváez, modelo promotora, imagen de marca y creadora de contenido. Sitio estático, sin dependencias en el navegador.
 
-- Páginas: inicio, sobre mí, servicios, marcas, galería, contacto y 404.
-- `css/sitio.css`, `js/sitio.js`, `fuentes/`: estilos, animaciones y letras propias.
-- `fuente/construir.py`: genera las páginas (textos, marcas y servicios están ahí).
-- `img/` y `video/`: fotos, logos y videos. **Pendiente: traer los originales del sitio anterior.**
+- **Páginas:** inicio, sobre mí, servicios, marcas, galería, contacto, preguntas, privacidad, términos y 404.
+- **`fuente/construir.py`:** genera las páginas. Los textos, marcas, servicios y preguntas están ahí. Necesita `simple-icons` (npm) para los íconos.
+- **`fuente/medios.py`:** prepara las fotos y logos. Los originales de Lovable están en el historial del repo, carpeta `original/`.
+- **`css/sitio.css`, `js/sitio.js`, `fuentes/`:** estilos, animaciones y letras propias.
+- **Analítica:** Google Analytics de Qiu Agency (`G-0NBP2VQ3X8`), solo si el visitante acepta las cookies. En los informes, filtra por nombre de host `julivicknarvaez.qiuagency.com`.
 
-Publicación prevista: GitHub Pages desde `main`; en GoDaddy, CNAME `julivicknarvaez` → `jesusrojasquero94-ctrl.github.io`.
+## Publicación
+GitHub Pages desde `main`. Dominio en `CNAME`; en GoDaddy, CNAME `julivicknarvaez` → `jesusrojasquero94-ctrl.github.io`.
 
-Sitio desarrollado por Qiu Agency, de Qiu Capital Group C.A.
+Sitio desarrollado por Qiu Agency, de Qiu Capital Group C.A. RIF: J508801920.
