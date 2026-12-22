@@ -50,9 +50,9 @@ def pagina(f,titulo,desc,cuerpo,clase='',extra=''):
 <link rel="icon" href="favicon.ico" sizes="32x32"><link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="manifest" href="site.webmanifest">
 <link rel="preload" href="fuentes/playfair-display.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fuentes/inter.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="css/sitio.css?v=7">
+<link rel="stylesheet" href="css/sitio.css?v=8">
 <script>document.documentElement.classList.add('js');try{{localStorage.getItem('jn-cookies')||document.documentElement.classList.add('pide')}}catch(e){{}}</script>
-<script src="js/sitio.js?v=4" defer></script>
+<script src="js/sitio.js?v=5" defer></script>
 <script type="speculationrules">{{"prefetch":[{{"where":{{"href_matches":"/*.html"}},"eagerness":"moderate"}}]}}</script>
 {ld}
 </head>
@@ -125,7 +125,7 @@ s_servc=f"""<section class="sec claro"><div class="caja">{enc('Servicios','Lo qu
 logos_c=''.join(f'<img class="l-{l}" src="img/marca-{l}.webp" alt="{n}" decoding="async" fetchpriority="low">' for m,_,z,_ in marcas if z for l,n in logos(z,m))
 s_cinta=f"""<section class="sec marino cinta-s"><div class="caja cen">{enc('Marcas','Han confiado en mí')}</div><div class="cinta" role="region" aria-label="Logos de marcas"><div class="cinta-p">{logos_c}</div></div><div class="caja cen"><p class="mas"><a class="enl" href="marcas.html">Ver todas las marcas y mi rol en cada una</a></p></div></section>"""
 pagina('index.html','Julivick Narváez | Modelo promotora en Lechería y Barcelona','Modelo promotora, imagen de marca y creadora de contenido UGC en Barcelona, Puerto La Cruz y Lechería. Activaciones, ferias y eventos. Disponible para viajar.',f"""
-<section class="hero"><div class="hero-f">{foto('hero',False,'(max-width:700px) 60vw, 62vw')}</div><div class="caja"><p class="ceja">Portafolio</p><h1><span class="ln"><span>Julivick</span></span> <span class="ln"><span>Narváez</span></span></h1>
+<section class="hero"><div class="hero-f hero-vid"><video src="video/julivick-3.mp4" poster="img/video-3.webp" width="720" height="1280" autoplay muted loop playsinline disablepictureinpicture preload="auto" aria-label="Julivick camina hacia la cámara y te invita a trabajar juntos"></video></div><div class="caja"><p class="ceja">Portafolio</p><h1><span class="ln"><span>Julivick</span></span> <span class="ln"><span>Narváez</span></span></h1>
 <p class="oficio">Modelo promotora <i>|</i> Imagen de marca <i>|</i> Creadora de contenido</p>
 <p class="zona">Barcelona, Puerto La Cruz y Lechería — <b>Disponible para viajar</b></p>
 <div class="acc">{btn()}{linea('Ver portafolio','galeria.html')}</div></div><span class="baja" aria-hidden="true"></span></section>
