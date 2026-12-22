@@ -9,7 +9,11 @@ D={'hero':(960,1280,'Julivick Narváez, modelo promotora e imagen de marca'),
    'retrato':(896,672,'Retrato de Julivick Narváez'),
    'donpedro':(972,1280,'Julivick ofrece una salsa Don Pedro en un puesto de degustación frente al mar'),
    'tva':(887,1920,'Julivick sostiene un amortiguador TVA en una feria automotriz'),
-   'mitsuki':(1008,1344,'Julivick con el uniforme azul de Mitsuki')}
+   'mitsuki':(1008,1344,'Julivick con el uniforme azul de Mitsuki'),
+   'camila':(960,1280,'Julivick ante el cartel del concierto de Camila en Lechería'),
+   'petrofood':(975,1280,'Julivick con la camisa de Petrofood en su stand del EVE 2026'),
+   'petrolero':(981,1280,'Julivick ante el mural de aliados de un evento petrolero'),
+   'ajidulce':(1280,960,'Julivick muestra la pasta de ají dulce Don Pedro en un supermercado')}
 TAM={'hero':'(max-width:700px) 100vw, 62vw','donpedro':'(max-width:700px) 100vw, 58vw','retrato':'(max-width:700px) 92vw, 512px'}
 def foto(k,lazy=True):
     w,h,a=D[k]; l='loading="lazy" decoding="async"' if lazy else 'fetchpriority="high"'
@@ -46,7 +50,7 @@ def pagina(f,titulo,desc,cuerpo,clase='',extra=''):
 <link rel="icon" href="favicon.ico" sizes="32x32"><link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="manifest" href="site.webmanifest">
 <link rel="preload" href="fuentes/playfair-display.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fuentes/inter.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="css/sitio.css?v=2">
+<link rel="stylesheet" href="css/sitio.css?v=3">
 <script>document.documentElement.classList.add('js');try{{localStorage.getItem('jn-cookies')||document.documentElement.classList.add('pide')}}catch(e){{}}</script>
 <script src="js/sitio.js?v=2" defer></script>
 {ld}
@@ -74,11 +78,14 @@ def pagina(f,titulo,desc,cuerpo,clase='',extra=''):
 marcas=[('Todo Hortalizas Barcelona','Imagen oficial de marca, creación de contenido y representación','','TH'),('Mavesa','Promotora, animadora de eventos y creadora de contenido','mavesa',''),('Mitsuki','Promotora y activación de ventas','mitsuki',''),('Haojin','Promotora e impulso de ventas en activaciones','haojin',''),('Salsas Don Pedro','Promotora en punto de venta y supermercados, inventario e impulso de ventas','','DP'),('San Simón','Promotora y asesoría comercial','sansimon',''),('TVA','Promotora y presencia de marca','tva',''),('Helados Cali','Promotora y degustación','heladoscali',''),('La Dulcería Marie / Fracma','Asesora de ventas y atención al cliente','','LM'),('Petrofood','Representación de la empresa en el EVE 2026','','P'),('COBECA / Menora Energy','Imagen de marca en el área petrolera','','CM'),('Tu Entrada Web / FC Producciones','Protocolo en el concierto de Camila en Lechería','','TF')]
 serv=[('Imagen oficial de marca','Representación visual y presencial como rostro oficial de tu marca.','hero'),
 ('Promotora y activaciones en punto de venta','Presencia estratégica en PDV para conectar con el cliente final.','donpedro'),
-('Protocolo y animación de eventos','Atención al público, dinamismo y carisma en conciertos, ferias, lanzamientos y activaciones.','tva'),
+('Protocolo y animación de eventos','Atención al público, dinamismo y carisma en conciertos, ferias, lanzamientos y activaciones.','camila'),
 ('Creación de contenido UGC','Contenido auténtico y profesional para redes sociales.','mitsuki'),
-('Impulso de ventas y asesoría comercial','Acompañamiento orientado a resultados y conversión.','donpedro'),
+('Impulso de ventas y asesoría comercial','Acompañamiento orientado a resultados y conversión.','ajidulce'),
 ('Gestión de inventario en punto de venta','Control y seguimiento de producto durante la activación.','tva')]
-gal=[('donpedro','Activación de marca','Salsas Don Pedro · Punto de venta'),('tva','Feria automotriz','TVA USA · Evento automotriz'),('mitsuki','Contenido de marca','Mitsuki · Contenido automotriz')]
+gal=[('camila','Protocolo','Concierto de Camila · Lechería'),('petrofood','Representación','Petrofood · EVE 2026'),('ajidulce','Impulso de ventas','Don Pedro · Pasta de ají dulce'),('donpedro','Activación de marca','Salsas Don Pedro · Punto de venta'),('tva','Feria automotriz','TVA USA · Evento automotriz'),('mitsuki','Contenido de marca','Mitsuki · Contenido automotriz')]
+G={g[0]:g for g in gal}
+# mosaico de 12 celdas: 'alta' ocupa dos filas y 'ancha' dos columnas
+mos=[(*G['camila'],'alta'),G['tva'],G['petrofood'],G['donpedro'],('petrolero','Imagen de marca','Petrofood, COBECA y Menora Energy'),(*G['ajidulce'],'ancha'),G['mitsuki'],('hero','Imagen de marca','Julivick Narváez'),('retrato','Retrato','Julivick Narváez','ancha')]
 # ---------- secciones (las mismas del sitio original)
 def s_sobre(n='h2',mas=True): return f"""<section class="sec claro"><div class="caja sobre"><div>{enc('Sobre mí','Presencia que conecta marcas con personas',n=n)}<div class="texto rev"><p>Soy Julivick Narváez, modelo promotora y creadora de contenido con experiencia en activaciones de marca, eventos y campañas en punto de venta. Acompaño a las marcas a través de una representación profesional, cercana y alineada a su identidad, generando conexiones reales con el cliente final.</p><p>Mi trabajo combina imagen, comunicación y estrategia comercial: desde la animación de un lanzamiento hasta la creación de contenido que potencia la presencia digital de una marca.</p>{'<a class="enl" href="sobre-mi.html">Conóceme</a>' if mas else ''}</div></div><div class="marco"><div class="marco-f">{foto('retrato',mas)}</div></div></div></section>"""
 s_ficha=f"""<section class="sec marino" id="ficha"><div class="caja">{enc('Ficha profesional','Datos profesionales')}<dl class="datos rev"><div><dt>Edad</dt><dd>26 años</dd></div><div><dt>Estatura</dt><dd>1,62 m (1,66 m con tacones)</dd></div><div><dt>Zonas de trabajo</dt><dd>Barcelona · Puerto La Cruz · Lechería</dd></div><div><dt>Disponibilidad</dt><dd>Disponible para viajar</dd></div></dl></div></section>"""
@@ -109,10 +116,10 @@ pagina('index.html','Julivick Narváez | Modelo promotora en Lechería y Barcelo
 pagina('sobre-mi.html','Sobre Julivick Narváez, modelo promotora','Quién es Julivick Narváez: 26 años, 1,62 m, modelo promotora y creadora de contenido en Barcelona, Puerto La Cruz y Lechería.',s_sobre('h1',False).replace('sec claro','sec claro primera')+s_ficha+s_redes+s_cont)
 pagina('servicios.html','Promotora, protocolo y contenido UGC | Julivick Narváez','Promotora en punto de venta, protocolo y animación de eventos, contenido UGC, impulso de ventas e inventario en Anzoátegui y toda Venezuela.',
  cab('Servicios','Cómo puedo colaborar con tu marca','Seis formas de trabajar juntos, desde el rostro de tu marca hasta el control de producto en el punto de venta.','donpedro')+
- f"""<section class="sec claro"><div class="caja serv"><div class="serv-f" aria-hidden="true">{''.join(f'<img class="f-{k}" src="img/{k}.webp" srcset="img/{k}-480.webp 480w, img/{k}.webp {min(D[k][0],960)}w" sizes="(max-width:700px) 92vw, 500px" alt="" data-k="{k}" width="{D[k][0]}" height="{D[k][1]}" {"" if k=="hero" else "loading=lazy"}>' for k in('hero','donpedro','tva','mitsuki'))}</div><div>{''.join(f'<article id="s{i+1}" data-k="{k}"><b>0{i+1}</b><h2>{t}</h2><p>{d}</p><a class="enl" target="_blank" rel="noopener" href="https://wa.me/584120835874?text={quote("Hola Julivick, vi tu portafolio y me interesa: "+t)}">Pedir este servicio</a></article>' for i,(t,d,k) in enumerate(serv))}</div></div></section>"""+s_cont,'con-foto')
+ f"""<section class="sec claro"><div class="caja serv"><div class="serv-f" aria-hidden="true">{''.join(f'<img class="f-{k}" src="img/{k}.webp" srcset="img/{k}-480.webp 480w, img/{k}.webp {min(D[k][0],960)}w" sizes="(max-width:700px) 92vw, 500px" alt="" data-k="{k}" width="{D[k][0]}" height="{D[k][1]}" {"" if k=="hero" else "loading=lazy"}>' for k in dict.fromkeys(x[2] for x in serv))}</div><div>{''.join(f'<article id="s{i+1}" data-k="{k}"><b>0{i+1}</b><h2>{t}</h2><p>{d}</p><a class="enl" target="_blank" rel="noopener" href="https://wa.me/584120835874?text={quote("Hola Julivick, vi tu portafolio y me interesa: "+t)}">Pedir este servicio</a></article>' for i,(t,d,k) in enumerate(serv))}</div></div></section>"""+s_cont,'con-foto')
 pagina('marcas.html','Marcas con las que ha trabajado Julivick Narváez','Mavesa, Mitsuki, Haojin, San Simón, TVA, Helados Cali, Salsas Don Pedro, Petrofood, COBECA y Menora Energy: el rol de Julivick en cada marca.',s_marcas('h1','h2').replace('sec marino','sec marino primera')+s_gal+s_cont+visor)
 pagina('galeria.html','Galería y showreel de Julivick Narváez','Fotos y videos de activaciones, ferias y contenido de marca de Julivick Narváez, modelo promotora en Lechería, Barcelona y Puerto La Cruz.',
- f"""<section class="sec claro primera"><div class="caja">{enc('Galería','Selección visual','Activaciones de marca, eventos y muestras de contenido real.','h1')}<div class="mosaico">{''.join(tarj(*g) for g in gal)}{tarj('retrato','Retrato','Julivick Narváez','ancha')}{tarj('hero','Imagen de marca','Julivick Narváez')}</div></div></section>"""+s_vid+s_redes+s_cont+visor)
+ f"""<section class="sec claro primera"><div class="caja">{enc('Galería','Selección visual','Activaciones de marca, eventos y muestras de contenido real.','h1')}<div class="mosaico">{''.join(tarj(*g) for g in mos)}</div></div></section>"""+s_vid+s_redes+s_cont+visor)
 pagina('contacto.html','Contacto y contrataciones de Julivick Narváez','Contrata a Julivick Narváez: arma tu solicitud y envíala por WhatsApp al +58 412-083-5874, o escribe a julivicknarvaez@gmail.com.',f"""
 <section class="sec marino luz primera"><div class="caja cont"><div>{enc('Contacto','Trabajemos juntos','Llena lo que ya sepas y el mensaje se escribe solo. Al enviarlo se abre WhatsApp.','h1')}
 <form id="pauta" class="rev"><label>Tu marca<input name="marca" autocomplete="organization" maxlength="80"></label><label>Servicio<select name="serv"><option value="">Elige un servicio</option>{''.join(f'<option>{t}</option>' for t,_,_ in serv)}</select></label><label>Ciudad<input name="ciudad" autocomplete="address-level2" maxlength="60"></label><label>Fecha<input name="fecha" type="date"></label></form></div>
