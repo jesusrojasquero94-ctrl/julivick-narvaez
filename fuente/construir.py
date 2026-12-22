@@ -46,9 +46,9 @@ def pagina(f,titulo,desc,cuerpo,clase='',extra=''):
 <link rel="icon" href="favicon.ico" sizes="32x32"><link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="manifest" href="site.webmanifest">
 <link rel="preload" href="fuentes/playfair-display.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fuentes/inter.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="css/sitio.css">
-<script>document.documentElement.classList.add('js')</script>
-<script src="js/sitio.js" defer></script>
+<link rel="stylesheet" href="css/sitio.css?v=2">
+<script>document.documentElement.classList.add('js');try{{localStorage.getItem('jn-cookies')||document.documentElement.classList.add('pide')}}catch(e){{}}</script>
+<script src="js/sitio.js?v=2" defer></script>
 {ld}
 </head>
 <body class="{clase}">
@@ -66,7 +66,7 @@ def pagina(f,titulo,desc,cuerpo,clase='',extra=''):
 <div class="pie-r"><a href="{IG}" target="_blank" rel="noopener" aria-label="Instagram">{I["instagram"]}</a><a href="{TT}" target="_blank" rel="noopener" aria-label="TikTok">{I["tiktok"]}</a></div></div>
 <div class="pie-b"><p>© 2026 Julivick Narváez. Todos los derechos reservados.</p><p class="legal"><a href="privacidad.html">Privacidad</a><a href="terminos.html">Términos</a><button type="button" data-cookies>Cookies</button></p></div>
 <p class="qiu"><a href="https://qiuagency.com" target="_blank" rel="noopener">Sitio desarrollado por <b>Qiu Agency</b>, de Qiu Capital Group C.A. RIF: J508801920</a></p></div></footer>
-<section class="galletas" id="galletas" aria-label="Aviso de cookies" hidden><p>Usamos cookies de Google Analytics para saber cuántas personas visitan el sitio. Solo se activan si aceptas. <a href="privacidad.html#cookies">Ver la política de cookies</a></p><div><button type="button" class="btn" data-ck="si">Aceptar</button><button type="button" class="btn btn-l" data-ck="no">Rechazar</button></div></section>
+<section class="galletas" id="galletas" aria-label="Aviso de cookies" hidden><p>¿Nos dejas usar cookies de Google Analytics para contar las visitas? <a href="privacidad.html#cookies">Política de cookies</a></p><div><button type="button" class="btn" data-ck="si">Aceptar</button><button type="button" class="btn btn-l" data-ck="no">Rechazar</button></div></section>
 <aside aria-label="Contacto rápido"><a class="flota" href="{WA}" target="_blank" rel="noopener" aria-label="Escribir por WhatsApp">{I["whatsapp"]}</a></aside>
 </body></html>
 """)

@@ -19,7 +19,7 @@ const GA='G-0NBP2VQ3X8',ck=$('#galletas'),lee=()=>{try{return localStorage.getIt
 const mide=()=>{if(window.gtag||location.hostname!=='julivicknarvaez.qiuagency.com')return;window.dataLayer=[];window.gtag=function(){dataLayer.push(arguments)};gtag('js',new Date());gtag('config',GA,{cookie_domain:location.hostname});const s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id='+GA;document.head.append(s)};
 const borra=()=>{window['ga-disable-'+GA]=true;document.cookie.split(';').map(x=>x.split('=')[0].trim()).filter(x=>/^_ga/.test(x)).forEach(x=>document.cookie=x+'=;max-age=0;path=/;domain='+location.hostname)};
 if(lee()==='si')mide();else if(!lee())ck.hidden=false;
-$$('[data-ck]').forEach(x=>x.onclick=()=>{guarda(x.dataset.ck);ck.hidden=true;if(x.dataset.ck==='si'){window['ga-disable-'+GA]=false;mide()}else borra()});
+$$('[data-ck]').forEach(x=>x.onclick=()=>{guarda(x.dataset.ck);ck.hidden=true;document.documentElement.classList.remove('pide');if(x.dataset.ck==='si'){window['ga-disable-'+GA]=false;mide()}else borra()});
 $$('[data-cookies]').forEach(x=>x.onclick=()=>{ck.hidden=false;$('[data-ck]').focus()});
 document.addEventListener('click',e=>{const a=e.target.closest('a[href*="wa.me"]');if(a&&window.gtag)gtag('event','contacto_whatsapp',{pagina:location.pathname})});
 })();
